@@ -10,10 +10,10 @@ wompiController.generarToken = async (req, res) => {
                 "Content-Type": "application/x-www-form-urlencoded",
             },
             body: new URLSearchParams({
-                grant_type: config-wompi.grant_type,
+                grant_type: config.wompi.grant_type,
                 audience: config.wompi.audience,
                 client_id: config.wompi.client_id,
-                client_password:config.wompi.client_password, 
+                client_secret: config.wompi.client_secret, 
             }),
         });
 
@@ -31,7 +31,7 @@ wompiController.generarToken = async (req, res) => {
 
 wompiController.tokenizarTarjeta = async (req, res) => {
     try {
-        const { token, card } = req. body;
+        const { token, card } = req.body;
 
         if (!token || !card) {
             return res.status(400).json({message: "Token and card are required"});

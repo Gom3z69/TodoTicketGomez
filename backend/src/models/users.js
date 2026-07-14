@@ -32,7 +32,7 @@ const usersSchema = new Schema(
         },
         isVerified: {
             type: Boolean,
-            default: "customer"
+            default: false
         },
         loginAttempts: {
             type: Number,
