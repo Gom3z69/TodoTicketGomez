@@ -83,7 +83,12 @@ registerController.verifyCode = async (req, res) => {
    }
  
    const decoded = jsonwebtoken.verify(token, config.JWT.secret);
+   
+
    const { randomCode: storedCode, name, email, password, role } = decoded;
+
+  console.log()
+
    if (verificationCode !== storedCode) {
      return res.status(400).json({ message: "Invalid code" });
    }
